@@ -17,7 +17,7 @@ var tipo_desbloqueado := false    # se activa al encontrar un cofre (Nodo_Aleato
 var nivel := 1                    # evolucion del esqueleto
 var batallas_ganadas := 0
 var necro_hp := CombateDatos.NECRO_HP
-var mejoras := {"danio": 0, "vida": 0, "mana": 0, "regen": 0}
+var mejoras := {"danio": 0, "vida": 0, "mana": 0, "regen": 0, "defensa": 0}
 
 
 func _ready() -> void:
@@ -60,7 +60,7 @@ func ataque_esqueleto() -> int:
 
 
 func defensa_esqueleto() -> int:
-	return int(datos_tipo()["defensa"]) + (nivel - 1) / 2
+	return int(datos_tipo()["defensa"]) + (nivel - 1) / 2 + int(mejoras.get("defensa", 0))
 
 
 func habilidades_desbloqueadas() -> int:
@@ -202,7 +202,9 @@ func cargar() -> Dictionary:
 		var m = p.get("mejoras", {})
 		if typeof(m) == TYPE_DICTIONARY:
 			for clave in mejoras.keys():
-				mejoras[clave] = maxi(0, int(m.get(clave, mejoras[clave])))
+				mejoras[clave] = maxi(0, int(m.get(clave, mejoras.get(clave, 0))))
+			if m.has("defensa"):
+				mejoras["defensa"] = maxi(0, int(m.get("defensa", 0)))
 
 	var mapa = datos.get("mapa", {})
 	if typeof(mapa) == TYPE_DICTIONARY and not mapa.is_empty():
