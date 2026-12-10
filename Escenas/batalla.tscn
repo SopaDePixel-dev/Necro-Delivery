@@ -1,0 +1,509 @@
+[gd_scene format=3 uid="uid://e23orrad6l2q"]
+
+[ext_resource type="Script" uid="uid://bgtcrr88yeque" path="res://Escenas/batalla.gd" id="1_batalla"]
+[ext_resource type="Texture2D" uid="uid://7ep8ei26l82y" path="res://Fondos/fondo_bestiaCeniza.jpeg" id="2_bdd17"]
+[ext_resource type="Texture2D" uid="uid://dgmkjd56pruik" path="res://Enemigos/BestiaDeCeniza_FullVida.png" id="3_a77p0"]
+[ext_resource type="Texture2D" uid="uid://bk5h6tor7oukt" path="res://Fondos/fondo_guardiaEsq_ColosoHueso.jpeg" id="3_vxm4h"]
+[ext_resource type="Texture2D" uid="uid://cqsnvt123txbd" path="res://Fondos/fondo_ilucionista.jpeg" id="4_acppm"]
+[ext_resource type="Texture2D" uid="uid://br2guw64vghv8" path="res://Jugador/Jugador_Base.png" id="4_sk84w"]
+[ext_resource type="Texture2D" uid="uid://bk8wu672jwlrt" path="res://Jugador/EsqueletoDef.png" id="5_a77p0"]
+[ext_resource type="Texture2D" uid="uid://boo8r51ok443d" path="res://Fondos/fondo_Ratas_Sanguijuelas.jpeg" id="5_kyf6t"]
+[ext_resource type="Texture2D" uid="uid://emmy8q6m4ujc" path="res://Jugador/Sprite_invocacion_esqueletoDaño.png" id="6_sk84w"]
+[ext_resource type="Texture2D" uid="uid://djmwnjxlg1ele" path="res://Jugador/EsqueletoDaño.png" id="6_wcrw2"]
+[ext_resource type="Texture2D" uid="uid://cfaleh3nqo0y8" path="res://Jugador/EsqueletoBase.png" id="7_4yxcb"]
+[ext_resource type="FontFile" uid="uid://c6n581nc6l3m4" path="res://Fuentes/fuente_pix.ttf" id="7_5t6bj"]
+[ext_resource type="Texture2D" uid="uid://l5jikykup2mp" path="res://Enemigos/BestiaDeCeniza_VidaBaja.png" id="7_c5onv"]
+[ext_resource type="Texture2D" uid="uid://dtncw1moq6qm3" path="res://Enemigos/BestiaDeCeniza_Muerto.png" id="8_lkigt"]
+[ext_resource type="Texture2D" uid="uid://b7smwdh5p64h1" path="res://Enemigos/Esq_Coloso_hueso_FullVida.png" id="9_eo63v"]
+[ext_resource type="Texture2D" uid="uid://defksli3vi6qv" path="res://Jugador/Sprite_invocacion_esqueletoBase.png" id="10_kf25c"]
+[ext_resource type="Texture2D" uid="uid://c8ajoakgl585i" path="res://Enemigos/Esq_Coloso_hueso_VidaBaja.png" id="10_kl24n"]
+[ext_resource type="Texture2D" uid="uid://b5hdhlgjcjwlf" path="res://Enemigos/Esq_Coloso_hueso_Muerto.png" id="11_3f4jh"]
+[ext_resource type="Texture2D" uid="uid://d3nskhxa1p7nc" path="res://Enemigos/Rata_FullVida.png" id="12_n7gov"]
+[ext_resource type="Texture2D" uid="uid://djs76pq7pp4l0" path="res://Enemigos/Rata_VidaBaja.png" id="13_8ia66"]
+[ext_resource type="Texture2D" uid="uid://ctcsa64no7vgg" path="res://Enemigos/Rata_Muerta.png" id="14_clyvq"]
+[ext_resource type="Texture2D" uid="uid://h4ha1esm6bi5" path="res://Enemigos/Sanguijuela_fullVida.png" id="15_jhjbs"]
+[ext_resource type="Texture2D" uid="uid://bhw50xgracf3r" path="res://Enemigos/Sanguijuela_VidaBaja.png" id="16_hivl2"]
+[ext_resource type="Texture2D" uid="uid://c1kpukqxrxb2f" path="res://Enemigos/Sanguijuela_Muerta.png" id="17_ya5qv"]
+[ext_resource type="Texture2D" uid="uid://dwf3v4erug6up" path="res://Enemigos/Ilucionista_FullVida.png" id="18_eljs1"]
+[ext_resource type="Texture2D" uid="uid://8sbe4w8aukyr" path="res://Enemigos/Ilucionista_VidaBaja.png" id="19_xjkf4"]
+[ext_resource type="Texture2D" uid="uid://cex7xjo037he8" path="res://Enemigos/Ilucionista_Muerto.png" id="20_ipe2q"]
+[ext_resource type="Texture2D" uid="uid://bpousjohofd65" path="res://Enemigos/GuardiaEsqueleto_FullVida.png" id="21_bxynp"]
+[ext_resource type="Texture2D" uid="uid://bmn6tfbj3ayd8" path="res://Enemigos/GuardiaEsqueleto_VidaBaja.png" id="22_ny22o"]
+[ext_resource type="Texture2D" uid="uid://dl23ann16cipq" path="res://Enemigos/GuardiaEsqueleto_Muerto.png" id="23_vauk6"]
+[ext_resource type="Texture2D" uid="uid://s73oghw4cytq" path="res://Jugador/Sprite_invocacion_esqueletoDef.png" id="29_clyvq"]
+[ext_resource type="Texture2D" uid="uid://bbfrano6du6qd" path="res://Jugador/Sprite_Mago_Invocacion.png" id="30_jhjbs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clyvq"]
+atlas = ExtResource("30_jhjbs")
+region = Rect2(0, 0, 672, 1512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhjbs"]
+atlas = ExtResource("30_jhjbs")
+region = Rect2(672, 0, 672, 1512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1m2w"]
+atlas = ExtResource("30_jhjbs")
+region = Rect2(1344, 0, 672, 1512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqrqp"]
+atlas = ExtResource("30_jhjbs")
+region = Rect2(2016, 0, 672, 1512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gmkok"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_clyvq")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_jhjbs")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_t1m2w")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_qqrqp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbkeh"]
+atlas = ExtResource("29_clyvq")
+region = Rect2(0, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyyyc"]
+atlas = ExtResource("29_clyvq")
+region = Rect2(810, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bv7o"]
+atlas = ExtResource("29_clyvq")
+region = Rect2(1620, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smfrw"]
+atlas = ExtResource("29_clyvq")
+region = Rect2(2430, 0, 810, 1216)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gex4r"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_nbkeh")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_hyyyc")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_0bv7o")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_smfrw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hivl2"]
+atlas = ExtResource("29_clyvq")
+region = Rect2(0, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ya5qv"]
+atlas = ExtResource("29_clyvq")
+region = Rect2(810, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eljs1"]
+atlas = ExtResource("29_clyvq")
+region = Rect2(1620, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjkf4"]
+atlas = ExtResource("29_clyvq")
+region = Rect2(2430, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipe2q"]
+atlas = ExtResource("30_jhjbs")
+region = Rect2(0, 0, 672, 1512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxynp"]
+atlas = ExtResource("30_jhjbs")
+region = Rect2(672, 0, 672, 1512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ny22o"]
+atlas = ExtResource("30_jhjbs")
+region = Rect2(1344, 0, 672, 1512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vauk6"]
+atlas = ExtResource("30_jhjbs")
+region = Rect2(2016, 0, 672, 1512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yihqc"]
+atlas = ExtResource("6_sk84w")
+region = Rect2(0, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxm4h"]
+atlas = ExtResource("6_sk84w")
+region = Rect2(810, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acppm"]
+atlas = ExtResource("6_sk84w")
+region = Rect2(1620, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyf6t"]
+atlas = ExtResource("6_sk84w")
+region = Rect2(2430, 0, 810, 1216)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2m5ju"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_hivl2")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_ya5qv")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_eljs1")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_xjkf4")
+}],
+"loop": 1,
+"name": &"Esq_Def",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_ipe2q")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_bxynp")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_ny22o")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_vauk6")
+}],
+"loop": 1,
+"name": &"Mago",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_yihqc")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_vxm4h")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_acppm")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_kyf6t")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipne4"]
+atlas = ExtResource("10_kf25c")
+region = Rect2(0, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sg7sf"]
+atlas = ExtResource("10_kf25c")
+region = Rect2(810, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5onv"]
+atlas = ExtResource("10_kf25c")
+region = Rect2(1620, 0, 810, 1216)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkigt"]
+atlas = ExtResource("10_kf25c")
+region = Rect2(2430, 0, 810, 1216)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nbp5o"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_ipne4")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_sg7sf")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_c5onv")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_lkigt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="Batalla" type="Control" unique_id=1796207672]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_batalla")
+
+[node name="FondoCeniza" type="Sprite2D" parent="." unique_id=1050064817]
+visible = false
+position = Vector2(588.00006, 331)
+scale = Vector2(0.8415698, 0.84244794)
+texture = ExtResource("2_bdd17")
+
+[node name="fondo_guardiaEsq_ColosoHueso" type="Sprite2D" parent="." unique_id=857588337]
+position = Vector2(584.9361, 329.02542)
+scale = Vector2(0.7188299, 0.7222787)
+texture = ExtResource("3_vxm4h")
+
+[node name="fondo_Ilucionista" type="Sprite2D" parent="." unique_id=1423882183]
+visible = false
+position = Vector2(591.5, 331)
+scale = Vector2(0.8481105, 0.8463542)
+texture = ExtResource("4_acppm")
+
+[node name="fondo_Ratas_Sanguijuelas" type="Sprite2D" parent="." unique_id=2052452604]
+visible = false
+position = Vector2(591.5, 331)
+scale = Vector2(0.8481105, 0.8463542)
+texture = ExtResource("5_kyf6t")
+
+[node name="BestiaDeCeniza_FullVida" type="Sprite2D" parent="." unique_id=1198251990]
+visible = false
+position = Vector2(990, 403)
+scale = Vector2(0.8415698, 0.84244794)
+texture = ExtResource("3_a77p0")
+
+[node name="BestiaDeCeniza_VidaBaja" type="Sprite2D" parent="." unique_id=1065195914]
+visible = false
+position = Vector2(990.2297, 404.8434)
+scale = Vector2(0.92914265, 0.89256465)
+texture = ExtResource("7_c5onv")
+
+[node name="BestiaDeCeniza_Muerto" type="Sprite2D" parent="." unique_id=412858343]
+visible = false
+position = Vector2(944, 478)
+scale = Vector2(0.92914265, 0.89256465)
+texture = ExtResource("8_lkigt")
+
+[node name="Esq_Coloso_hueso_FullVida" type="Sprite2D" parent="." unique_id=663749208]
+visible = false
+position = Vector2(968, 358.90518)
+scale = Vector2(0.41599956, 0.3498518)
+texture = ExtResource("9_eo63v")
+
+[node name="Esq_Coloso_hueso_VidaBaja" type="Sprite2D" parent="." unique_id=386679626]
+visible = false
+position = Vector2(971.99994, 362)
+scale = Vector2(0.41599956, 0.3498518)
+texture = ExtResource("10_kl24n")
+
+[node name="Esq_Coloso_hueso_Muerto" type="Sprite2D" parent="." unique_id=753131475]
+visible = false
+position = Vector2(925.83203, 390.95258)
+scale = Vector2(0.33333552, 0.30461335)
+texture = ExtResource("11_3f4jh")
+
+[node name="Rata_FullVida" type="Sprite2D" parent="." unique_id=2020152654]
+visible = false
+position = Vector2(945, 384.00003)
+scale = Vector2(0.41599956, 0.3498518)
+texture = ExtResource("12_n7gov")
+
+[node name="Rata_VidaBaja" type="Sprite2D" parent="." unique_id=339148258]
+visible = false
+position = Vector2(945, 384.00003)
+scale = Vector2(0.41599956, 0.3498518)
+texture = ExtResource("13_8ia66")
+
+[node name="Rata_Muerto" type="Sprite2D" parent="." unique_id=1716400240]
+visible = false
+position = Vector2(907, 397)
+scale = Vector2(0.41599956, 0.3498518)
+texture = ExtResource("14_clyvq")
+
+[node name="Sanguijuela_fullVida" type="Sprite2D" parent="." unique_id=1258486024]
+visible = false
+position = Vector2(893.6439, 383.45258)
+scale = Vector2(0.4032594, 0.33508217)
+texture = ExtResource("15_jhjbs")
+
+[node name="Sanguijuela_VidaBaja" type="Sprite2D" parent="." unique_id=317385345]
+visible = false
+position = Vector2(893.6439, 383.45258)
+scale = Vector2(0.4032594, 0.33508217)
+texture = ExtResource("16_hivl2")
+
+[node name="Sanguijuela_Muerto" type="Sprite2D" parent="." unique_id=1256057799]
+visible = false
+position = Vector2(873.00006, 380)
+scale = Vector2(0.4032594, 0.33508217)
+texture = ExtResource("17_ya5qv")
+
+[node name="Ilucionista_FullVida" type="Sprite2D" parent="." unique_id=1010316511]
+visible = false
+position = Vector2(930.7986, 365)
+scale = Vector2(0.35877255, 0.33508217)
+texture = ExtResource("18_eljs1")
+
+[node name="Ilucionista_VidaBaja" type="Sprite2D" parent="." unique_id=1525278174]
+visible = false
+position = Vector2(930.7986, 365)
+scale = Vector2(0.35877255, 0.33508217)
+texture = ExtResource("19_xjkf4")
+
+[node name="Ilucionista_Muerto" type="Sprite2D" parent="." unique_id=1661330890]
+visible = false
+position = Vector2(901, 388.00003)
+scale = Vector2(0.35877255, 0.33508217)
+texture = ExtResource("20_ipe2q")
+
+[node name="GuardiaEsqueleto_FullVida" type="Sprite2D" parent="." unique_id=1209641665]
+visible = false
+position = Vector2(944.00006, 361.00003)
+scale = Vector2(0.3026294, 0.29722857)
+texture = ExtResource("21_bxynp")
+
+[node name="GuardiaEsqueleto_VidaBaja" type="Sprite2D" parent="." unique_id=297347140]
+visible = false
+position = Vector2(944.00006, 361.00003)
+scale = Vector2(0.3026294, 0.29722857)
+texture = ExtResource("22_ny22o")
+
+[node name="GuardiaEsqueleto_Muerto" type="Sprite2D" parent="." unique_id=462490732]
+visible = false
+position = Vector2(910.34814, 411.61313)
+scale = Vector2(0.30950677, 0.29627055)
+texture = ExtResource("23_vauk6")
+
+[node name="Mago_Base" type="Sprite2D" parent="." unique_id=1987512950]
+position = Vector2(219.00003, 376)
+scale = Vector2(0.1472747, 0.1474284)
+texture = ExtResource("4_sk84w")
+
+[node name="Esqueleto_Def" type="Sprite2D" parent="." unique_id=1134449688]
+position = Vector2(438.00003, 387)
+scale = Vector2(0.25247094, 0.2527344)
+texture = ExtResource("5_a77p0")
+
+[node name="Esqueleto_Atk" type="Sprite2D" parent="." unique_id=3934916]
+visible = false
+position = Vector2(441.54953, 395.7897)
+scale = Vector2(0.22063637, 0.2125641)
+texture = ExtResource("6_wcrw2")
+
+[node name="Esqueleto_Base" type="Sprite2D" parent="." unique_id=1532493665]
+visible = false
+position = Vector2(441.54953, 395.7897)
+scale = Vector2(0.22063637, 0.2125641)
+texture = ExtResource("7_4yxcb")
+
+[node name="Hud" type="Node" parent="." unique_id=2075057962]
+
+[node name="VidaJugador" type="Label" parent="Hud" unique_id=1886991621]
+offset_left = 35.0
+offset_top = 39.0
+offset_right = 180.0
+offset_bottom = 83.0
+theme_override_fonts/font = ExtResource("7_5t6bj")
+theme_override_font_sizes/font_size = 26
+text = "Vida: X"
+
+[node name="VidaEsqueleto" type="Label" parent="Hud" unique_id=2002181349]
+offset_left = 375.0
+offset_top = 204.0
+offset_right = 520.0
+offset_bottom = 248.0
+theme_override_fonts/font = ExtResource("7_5t6bj")
+theme_override_font_sizes/font_size = 26
+text = "Vida: X"
+
+[node name="Mana" type="Label" parent="Hud" unique_id=176156366]
+offset_left = 38.0
+offset_top = 85.0
+offset_right = 183.0
+offset_bottom = 129.0
+theme_override_fonts/font = ExtResource("7_5t6bj")
+theme_override_font_sizes/font_size = 26
+text = "Mana: X"
+
+[node name="VidaEnemigo" type="Label" parent="Hud" unique_id=676680123]
+offset_left = 919.0
+offset_top = 36.0
+offset_right = 1064.0
+offset_bottom = 80.0
+theme_override_fonts/font = ExtResource("7_5t6bj")
+theme_override_font_sizes/font_size = 26
+text = "Vida: X"
+
+[node name="Intencion_Enemigo" type="Label" parent="Hud" unique_id=1914425937]
+offset_left = 763.0
+offset_top = 75.0
+offset_right = 1035.0
+offset_bottom = 119.0
+theme_override_fonts/font = ExtResource("7_5t6bj")
+theme_override_font_sizes/font_size = 26
+text = "Intencion: X"
+
+[node name="btn_atk" type="Button" parent="Hud" unique_id=234036815]
+offset_left = 113.0
+offset_top = 555.0
+offset_right = 311.0
+offset_bottom = 605.0
+text = "Atacar"
+
+[node name="btn_atk_esp" type="Button" parent="Hud" unique_id=368773386]
+offset_left = 364.0
+offset_top = 560.0
+offset_right = 562.0
+offset_bottom = 610.0
+text = "Ataque especial"
+
+[node name="btn_def" type="Button" parent="Hud" unique_id=160605173]
+offset_left = 606.0
+offset_top = 560.0
+offset_right = 804.0
+offset_bottom = 610.0
+text = "Defender"
+
+[node name="btn_invocar" type="Button" parent="Hud" unique_id=421059031]
+offset_left = 846.0
+offset_top = 560.0
+offset_right = 1044.0
+offset_bottom = 610.0
+text = "Invocar"
+
+[node name="Mago_Invocando" type="AnimatedSprite2D" parent="." unique_id=835385344]
+position = Vector2(207, 312)
+scale = Vector2(0.337, 0.337)
+sprite_frames = SubResource("SpriteFrames_gmkok")
+
+[node name="Esqueleto_Invocacion_Def" type="AnimatedSprite2D" parent="." unique_id=1395754328]
+visible = false
+position = Vector2(436.53125, 386.15625)
+scale = Vector2(0.25054014, 0.24809824)
+sprite_frames = SubResource("SpriteFrames_gex4r")
+frame_progress = 0.2967546
+
+[node name="Esqueleto_Invocacion_Atk" type="AnimatedSprite2D" parent="." unique_id=326983197]
+visible = false
+position = Vector2(435, 386)
+scale = Vector2(0.25247094, 0.2527344)
+sprite_frames = SubResource("SpriteFrames_2m5ju")
+frame = 3
+frame_progress = 0.8819988
+
+[node name="Esqueleto_Invocacion_Base" type="AnimatedSprite2D" parent="." unique_id=1649530766]
+visible = false
+position = Vector2(438.00003, 395)
+scale = Vector2(0.23060712, 0.22007437)
+sprite_frames = SubResource("SpriteFrames_nbp5o")
+frame = 3
+frame_progress = 0.32365242

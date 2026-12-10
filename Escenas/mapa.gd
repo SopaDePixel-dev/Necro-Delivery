@@ -15,6 +15,12 @@ signal nodo_alcanzado(tipo: String)
 signal entrega_completada
 @onready var Menu_pausa: Panel = $Menu_pausa
 @onready var contenedor_mapa: Control = $Contenedor_Mapa
+@onready var btn_reanudar: Button = $Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Juego/Reanudar
+@onready var btn_guardar: Button = $Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Juego/Guardar
+@onready var btn_salir_pausa: Button = $Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Juego/Salir
+@onready var sl_general: HSlider = $Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Audio/SL_general
+@onready var sl_fx: HSlider = $Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Audio/SL_Fx
+@onready var sl_musica: HSlider = $Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Audio/SL_Musica
 # Sin tipo a propósito: funcionan igual si son AudioStreamPlayer o AudioStreamPlayer2D
 @onready var musica_mapa = get_node_or_null("Musica_mapa")
 @onready var fx_barrera = get_node_or_null("Fx_barrera")
@@ -122,9 +128,26 @@ var _moviendo := false
 var _tween_scroll: Tween
 var _presionando := false
 var _distancia_arrastre := 0.0
+var _aleatorio_fue_cofre := false   # el Nodo_Aleatorio dio un esqueleto en vez de evento
 
 
 func _ready() -> void:
+	# Con el árbol pausado, esta escena debe seguir recibiendo el ESC;
+	# el mapa se congela y el panel sigue respondiendo a la UI.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	contenedor_mapa.process_mode = Node.PROCESS_MODE_PAUSABLE
+	Menu_pausa.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+
+	btn_reanudar.pressed.connect(_cerrar_pausa)
+	btn_guardar.pressed.connect(_guardar_partida)
+	btn_salir_pausa.pressed.connect(_salir_del_juego)
+	if sl_general:
+		sl_general.value_changed.connect(func(v): _cambiar_volumen("Master", v))
+	if sl_fx:
+		sl_fx.value_changed.connect(func(v): _cambiar_volumen("Fx", v))
+	if sl_musica:
+		sl_musica.value_changed.connect(func(v): _cambiar_volumen("Musica", v))
+
 	randomize()
 	_cargar_texturas()
 
@@ -544,7 +567,7 @@ func _ir_a_nodo(indice: int) -> void:
 
 	# El jugador sigue el camino por las esquinas, no en línea recta
 	var ruta: Array = _rutas[Vector2i(_actual, indice)]
-	var tween := create_tween().set_trans(Tween.TRANS_LINEAR)
+	var tween := create_tween().set_trans(Tween.TRANS_LINEAR).set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	var pos := _jugador.position
 	var duracion_total := 0.0
 	for punto in _puntos_de_ruta(ruta):
@@ -595,8 +618,12 @@ func _al_llegar(origen: int, indice: int) -> void:
 	var es_final := (tipo == "Nodo_Final")
 	if es_final:
 		print("¡ENTREGA COMPLETADA!")
-		Engine.remove_meta(CLAVE_PARTIDA)   # la próxima vez se genera un mapa nuevo
+		Engine.remove_meta(CLAVE_PARTIDA)  # la próxima vez se genera un mapa nuevo
 		entrega_completada.emit()
+
+	# El Nodo_Aleatorio puede ser un cofre: ahí aparecen los esqueletos
+	# (nunca en la tienda). Si sale cofre, el jugador se queda en el mapa.
+	_procesar_nodo_aleatorio(tipo)
 
 	# Si el nodo tiene escena (batalla, tienda, curación...), nos vamos para allá.
 	# Cuando termine, esa escena debe regresar a res://Escenas/mapa.tscn
@@ -608,12 +635,27 @@ func _al_llegar(origen: int, indice: int) -> void:
 		push_warning("Todavía no existe la escena: " + escena)
 
 	if es_final:
+		await _reproducir_video_final()
 		return
 	_opciones = _nodos[indice]["siguientes"]
 	_resaltar_opciones()
 
 
+func _procesar_nodo_aleatorio(tipo: String) -> void:
+	_aleatorio_fue_cofre = false
+	if tipo != "Nodo_Aleatorio":
+		return
+	if randi() % 100 < 50:
+		var obtenido := Progreso.abrir_cofre_esqueleto()
+		_aleatorio_fue_cofre = true
+		print("¡Cofre! Esqueleto obtenido: ", obtenido)
+	else:
+		print("El Nodo_Aleatorio resultó ser un evento normal.")
+
+
 func _escena_para(tipo: String) -> String:
+	if tipo == "Nodo_Aleatorio" and _aleatorio_fue_cofre:
+		return ""
 	var clave: String = tipo
 	if tipo == "Nodo_Aleatorio":
 		clave = TIPOS_ALEATORIO.pick_random()
@@ -660,7 +702,7 @@ func _poner_barrera(celda: Vector2i, nueva: bool) -> void:
 			fx_barrera.play()
 		# Aparece con un pequeño "pop"
 		barrera.scale = Vector2.ZERO
-		var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		var tween := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 		tween.tween_property(barrera, "scale", Vector2.ONE, 0.35)
 
 
@@ -697,7 +739,7 @@ func _resaltar_opciones() -> void:
 
 	for indice in _opciones:
 		var nodo = _nodos[indice]
-		var tween := create_tween().set_loops()
+		var tween := create_tween().set_loops().set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 		tween.tween_property(nodo["sprite"], "scale", nodo["escala"] * 1.12, 0.5)
 		tween.tween_property(nodo["sprite"], "scale", nodo["escala"], 0.5)
 		nodo["pulso"] = tween
@@ -727,34 +769,43 @@ func _enfocar(y_mundo: float, duracion: float) -> void:
 	if duracion <= 0.0:
 		_mundo.position.y = objetivo
 		return
-	_tween_scroll = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_tween_scroll = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	_tween_scroll.tween_property(_mundo, "position:y", objetivo, duracion)
 
 
-func _input(event: InputEvent) -> void:
+func _input(p_event: InputEvent) -> void:
+	# ui_cancel es ESC por defecto (y respeta si el usuario lo remapea).
+	if p_event.is_action_pressed("ui_cancel"):
+		_alternar_pausa()
+		get_viewport().set_input_as_handled()
+		return
+
+	if get_tree().paused:
+		return   # con el menú abierto, el mapa ignora clics, arrastres y scroll
+
 	if _moviendo:
 		return
 
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed and _mouse_dentro():
+	if p_event is InputEventMouseButton:
+		if p_event.button_index == MOUSE_BUTTON_WHEEL_UP and p_event.pressed and _mouse_dentro():
 			_desplazar(PASO_RUEDA)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed and _mouse_dentro():
+		elif p_event.button_index == MOUSE_BUTTON_WHEEL_DOWN and p_event.pressed and _mouse_dentro():
 			_desplazar(-PASO_RUEDA)
-		elif event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
+		elif p_event.button_index == MOUSE_BUTTON_LEFT:
+			if p_event.pressed:
 				_presionando = _mouse_dentro()
 				_distancia_arrastre = 0.0
 			else:
 				if _presionando and _distancia_arrastre < 8.0:
 					_intentar_clic()
 				_presionando = false
-	elif event is InputEventMouseMotion and _presionando:
-		_distancia_arrastre += event.relative.length()
+	elif p_event is InputEventMouseMotion and _presionando:
+		_distancia_arrastre += p_event.relative.length()
 		if _distancia_arrastre >= 8.0:
-			_desplazar(event.relative.y)
-	elif event.is_action_pressed("ui_up", true):
+			_desplazar(p_event.relative.y)
+	elif p_event.is_action_pressed("ui_up", true):
 		_desplazar(PASO_TECLADO)
-	elif event.is_action_pressed("ui_down", true):
+	elif p_event.is_action_pressed("ui_down", true):
 		_desplazar(-PASO_TECLADO)
 
 
@@ -766,5 +817,69 @@ func _intentar_clic() -> void:
 			return
 
 
-func _on_btn_cerrar_opciones_pressed() -> void:
+# ------------------------------------------------------------
+#  MENÚ DE PAUSA (ESC)
+# ------------------------------------------------------------
+func _alternar_pausa() -> void:
+	if Menu_pausa.visible:
+		_cerrar_pausa()
+	else:
+		_abrir_pausa()
+
+
+func _abrir_pausa() -> void:
+	_detener_scroll()
+	_presionando = false
+	Menu_pausa.visible = true
+	get_tree().paused = true
+	if btn_reanudar.is_visible_in_tree():
+		btn_reanudar.grab_focus()
+
+
+func _cerrar_pausa() -> void:
 	Menu_pausa.visible = false
+	get_tree().paused = false
+
+
+# Botón Guardar del menú de pausa: guarda progreso + avance del mapa.
+func _guardar_partida() -> void:
+	var ok := Progreso.guardar(_estado)
+	var texto_original := btn_guardar.text
+	btn_guardar.text = "¡Partida guardada!" if ok else "Error al guardar"
+	# create_timer sigue corriendo con el árbol en pausa (process_always = true).
+	await get_tree().create_timer(1.4).timeout
+	if is_instance_valid(btn_guardar):
+		btn_guardar.text = texto_original
+
+
+func _salir_del_juego() -> void:
+	get_tree().paused = false
+	get_tree().quit()
+
+
+func _cambiar_volumen(bus_nombre: String, valor: float) -> void:
+	var bus_idx := AudioServer.get_bus_index(bus_nombre)
+	if bus_idx != -1:
+		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(valor))
+
+
+func _reproducir_video_final() -> void:
+	var vp := VideoStreamPlayer.new()
+	vp.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ruta := "res://Otros/Final.mp4"
+	if ResourceLoader.exists(ruta):
+		var stream = load(ruta)
+		if stream != null:
+			vp.stream = stream
+			add_child(vp)
+			vp.finished.connect(func():
+				get_tree().change_scene_to_file("res://Escenas/menu_principal.tscn"))
+			vp.play()
+			return
+	get_tree().change_scene_to_file("res://Escenas/menu_principal.tscn")
+
+
+func _exit_tree() -> void:
+	# Si cambiamos de escena con el menú abierto, no dejamos el juego pausado.
+	get_tree().paused = false

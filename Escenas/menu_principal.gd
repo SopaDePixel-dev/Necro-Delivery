@@ -98,14 +98,60 @@ func _on_btn_jugar_mouse_exited() -> void:
 	fuego.visible = false
 
 func _on_btn_jugar_pressed() -> void:
-	get_tree().change_scene_to_file("res://Escenas/mapa.tscn")
 	reproducir_sonido_boton()
+	# "Jugar" empieza de cero: descarta cualquier guardado anterior en memoria.
+	Progreso.nueva_partida()
+	Engine.remove_meta("necro_partida")
+	_reproducir_intro_y_luego_ir_mapa()
+
+
+func _reproducir_intro_y_luego_ir_mapa() -> void:
+	var vp := VideoStreamPlayer.new()
+	vp.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Intentar cargar mp4 si está importado como VideoStream; si no, intentar ruta directa
+	var ruta := "res://Otros/Intro.mp4"
+	if ResourceLoader.exists(ruta):
+		var stream = load(ruta)
+		if stream != null:
+			vp.stream = stream
+			add_child(vp)
+			vp.finished.connect(func():
+				get_tree().change_scene_to_file("res://Escenas/mapa.tscn"))
+			vp.play()
+			return
+	# fallback: ir directo
+	get_tree().change_scene_to_file("res://Escenas/mapa.tscn")
 
 func _on_btn_continuar_mouse_entered() -> void:
 	posicionar_fuego($VBoxContainer/btn_continuar)
 
 func _on_btn_continuar_mouse_exited() -> void:
 	fuego.visible = false
+
+
+# "Continuar" = Cargar partida guardada (botón activado).
+func _on_btn_continuar_pressed() -> void:
+	reproducir_sonido_boton()
+	var boton: Button = $VBoxContainer/btn_continuar
+	if not Progreso.hay_partida_guardada():
+		var anterior := boton.text
+		boton.text = "No hay partida guardada"
+		await get_tree().create_timer(1.4).timeout
+		if is_instance_valid(boton):
+			boton.text = anterior
+		return
+
+	var datos := Progreso.cargar()
+	if datos.is_empty():
+		var anterior := boton.text
+		boton.text = "Guardado corrupto"
+		await get_tree().create_timer(1.4).timeout
+		if is_instance_valid(boton):
+			boton.text = anterior
+		return
+
+	get_tree().change_scene_to_file("res://Escenas/mapa.tscn")
 
 func _on_btn_opciones_mouse_entered() -> void:
 	posicionar_fuego($VBoxContainer/btn_opciones)

@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://dl56vk7p6it1e"
 [autoload]
 
 CursorManager="*uid://b2nn1626wlyl1"
+Progreso="*res://Autoloads/Progreso.gd"
 
 [display]
 

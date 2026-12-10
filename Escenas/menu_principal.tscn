@@ -590,7 +590,8 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_3jyyh")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_rpchm")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_e2nb3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_c8vt5")
-text = "Continuar"
+tooltip_text = "Carga la última partida guardada"
+text = "Cargar partida"
 
 [node name="btn_opciones" type="Button" parent="VBoxContainer" unique_id=714400107]
 layout_mode = 2
@@ -889,6 +890,7 @@ frame_progress = 0.55754393
 [connection signal="pressed" from="VBoxContainer/btn_jugar" to="." method="_on_btn_jugar_pressed"]
 [connection signal="mouse_entered" from="VBoxContainer/btn_continuar" to="." method="_on_btn_continuar_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/btn_continuar" to="." method="_on_btn_continuar_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/btn_continuar" to="." method="_on_btn_continuar_pressed"]
 [connection signal="mouse_entered" from="VBoxContainer/btn_opciones" to="." method="_on_btn_opciones_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/btn_opciones" to="." method="_on_btn_opciones_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/btn_opciones" to="." method="_on_btn_opciones_pressed"]
