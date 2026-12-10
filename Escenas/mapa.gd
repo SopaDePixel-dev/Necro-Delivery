@@ -24,6 +24,8 @@ signal entrega_completada
 # Sin tipo a propósito: funcionan igual si son AudioStreamPlayer o AudioStreamPlayer2D
 @onready var musica_mapa = get_node_or_null("Musica_mapa")
 @onready var fx_barrera = get_node_or_null("Fx_barrera")
+@onready var lbl_vida_mapa: Label = get_node_or_null("Hud/lbl_vida_mapa")
+@onready var lbl_monedas_mapa: Label = get_node_or_null("Hud/lbl_monedas_mapa")
 
 # ---------- AJUSTES DEL MAPA (cámbialos con confianza) ----------
 const PISOS := 10                 # niveles del mapa, contando el inicio y la entrega
@@ -150,6 +152,7 @@ func _ready() -> void:
 
 	randomize()
 	_cargar_texturas()
+	_actualizar_hud_mapa()
 
 	if musica_mapa and not musica_mapa.playing:
 		musica_mapa.play()
@@ -162,6 +165,11 @@ func _ready() -> void:
 		Engine.set_meta(CLAVE_PARTIDA, _estado)
 
 	generar_mapa()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_IN or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_actualizar_hud_mapa()
 
 
 func generar_mapa() -> void:
@@ -878,6 +886,13 @@ func _reproducir_video_final() -> void:
 			vp.play()
 			return
 	get_tree().change_scene_to_file("res://Escenas/menu_principal.tscn")
+
+
+func _actualizar_hud_mapa() -> void:
+	if lbl_vida_mapa:
+		lbl_vida_mapa.text = "Vida: %d/%d" % [Progreso.necro_hp, CombateDatos.NECRO_HP]
+	if lbl_monedas_mapa:
+		lbl_monedas_mapa.text = "Monedas: %d" % Progreso.dinero
 
 
 func _exit_tree() -> void:

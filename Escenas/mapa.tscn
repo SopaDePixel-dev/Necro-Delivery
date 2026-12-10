@@ -523,6 +523,26 @@ visible = false
 sprite_frames = SubResource("SpriteFrames_2344n")
 autoplay = "default"
 
+[node name="Hud" type="CanvasLayer" parent="." unique_id=999900001]
+
+[node name="lbl_vida_mapa" type="Label" parent="Hud" unique_id=999900002]
+offset_left = 343.0
+offset_top = 30.0
+offset_right = 633.0
+offset_bottom = 62.0
+theme_override_fonts/font = ExtResource("15_jv8pv")
+theme_override_font_sizes/font_size = 22
+text = "Vida: 50/50"
+
+[node name="lbl_monedas_mapa" type="Label" parent="Hud" unique_id=999900003]
+offset_left = 343.0
+offset_top = 58.0
+offset_right = 633.0
+offset_bottom = 90.0
+theme_override_fonts/font = ExtResource("15_jv8pv")
+theme_override_font_sizes/font_size = 22
+text = "Monedas: 0"
+
 [node name="Musica_mapa" type="AudioStreamPlayer2D" parent="." unique_id=1665928588]
 stream = ExtResource("11_h4gc8")
 bus = &"Musica"
@@ -790,5 +810,12 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_85urj")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_i43x8")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_vfepx")
 text = "Cerrar"
+
+[node name="Label" type="Label" parent="." unique_id=928868652]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 44.0
+offset_right = 943.0
+offset_bottom = 293.0
 
 [connection signal="pressed" from="Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/btn_cerrar_opciones" to="." method="_on_btn_cerrar_opciones_pressed"]

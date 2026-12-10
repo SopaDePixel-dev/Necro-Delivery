@@ -550,6 +550,7 @@ func _golpe_enemigo_simple(mult: float) -> int:
 		d = maxi(1, int(round(float(atk) * mult * 0.9)))
 		_necro_hp -= d
 		_dano_recibido += float(d)
+		Progreso.necro_hp = _necro_hp
 	return d
 
 
@@ -566,6 +567,8 @@ func _derrota() -> void:
 	_terminado = true
 	_esperando = false
 	_set_botones(false)
+	_necro_hp = 0
+	Progreso.necro_hp = 0
 	Progreso.perder_batalla()
 	_mostrar_resultado("GAME OVER\n\nEl nigromago ha caido.\nEl paquete no llego.")
 	batalla_terminada.emit("derrota")
