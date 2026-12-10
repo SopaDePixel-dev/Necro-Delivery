@@ -8,6 +8,9 @@ func _ready() -> void:
 	_actualizar()
 	if lbl_mensaje:
 		lbl_mensaje.text = ""
+	var mus := get_node_or_null("AudioStreamPlayer2D")
+	if mus and mus is AudioStreamPlayer2D and not mus.playing:
+		mus.play()
 
 func _actualizar() -> void:
 	if lbl_dinero:

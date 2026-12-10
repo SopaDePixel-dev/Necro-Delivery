@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://dl23ann16cipq" path="res://Enemigos/GuardiaEsqueleto_Muerto.png" id="23_vauk6"]
 [ext_resource type="Texture2D" uid="uid://s73oghw4cytq" path="res://Jugador/Sprite_invocacion_esqueletoDef.png" id="29_clyvq"]
 [ext_resource type="Texture2D" uid="uid://bbfrano6du6qd" path="res://Jugador/Sprite_Mago_Invocacion.png" id="30_jhjbs"]
+[ext_resource type="AudioStream" uid="uid://0514ecrvddex" path="res://Musica/Musica_Pelea.mp3" id="33_jhjbs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_clyvq"]
 atlas = ExtResource("30_jhjbs")
@@ -507,3 +508,6 @@ scale = Vector2(0.23060712, 0.22007437)
 sprite_frames = SubResource("SpriteFrames_nbp5o")
 frame = 3
 frame_progress = 0.32365242
+
+[node name="Musica" type="AudioStreamPlayer2D" parent="." unique_id=1215344807]
+stream = ExtResource("33_jhjbs")

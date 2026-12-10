@@ -626,15 +626,27 @@ layout_mode = 2
 
 [node name="Reanudar" type="Button" parent="Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Juego" unique_id=1859972762]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("15_jv8pv")
+theme_override_font_sizes/font_size = 20
+text = "Reanudar"
 
 [node name="Guardar" type="Button" parent="Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Juego" unique_id=1361145786]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("15_jv8pv")
+theme_override_font_sizes/font_size = 20
+text = "Guardar"
 
 [node name="Creditos" type="Button" parent="Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Juego" unique_id=1497146784]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("15_jv8pv")
+theme_override_font_sizes/font_size = 20
+text = "Creditos"
 
 [node name="Salir" type="Button" parent="Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer/Juego" unique_id=585031789]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("15_jv8pv")
+theme_override_font_sizes/font_size = 20
+text = "Salir"
 
 [node name="Audio" type="VBoxContainer" parent="Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/TabContainer" unique_id=859196950]
 visible = false

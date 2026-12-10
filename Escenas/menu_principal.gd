@@ -99,29 +99,9 @@ func _on_btn_jugar_mouse_exited() -> void:
 
 func _on_btn_jugar_pressed() -> void:
 	reproducir_sonido_boton()
-	# "Jugar" empieza de cero: descarta cualquier guardado anterior en memoria.
 	Progreso.nueva_partida()
 	Engine.remove_meta("necro_partida")
-	_reproducir_intro_y_luego_ir_mapa()
-
-
-func _reproducir_intro_y_luego_ir_mapa() -> void:
-	var vp := VideoStreamPlayer.new()
-	vp.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Intentar cargar mp4 si está importado como VideoStream; si no, intentar ruta directa
-	var ruta := "res://Otros/Intro.mp4"
-	if ResourceLoader.exists(ruta):
-		var stream = load(ruta)
-		if stream != null:
-			vp.stream = stream
-			add_child(vp)
-			vp.finished.connect(func():
-				get_tree().change_scene_to_file("res://Escenas/mapa.tscn"))
-			vp.play()
-			return
-	# fallback: ir directo
-	get_tree().change_scene_to_file("res://Escenas/mapa.tscn")
+	get_tree().change_scene_to_file("res://Escenas/IntroVideo.tscn")
 
 func _on_btn_continuar_mouse_entered() -> void:
 	posicionar_fuego($VBoxContainer/btn_continuar)

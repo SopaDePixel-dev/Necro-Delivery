@@ -83,12 +83,16 @@ var _ia: ModeloIA
 var _fase_enemigo := "vida"
 var _tipo_esq_actual := "base"
 var _enemigo_id := ""
+var _panel_invocacion: PanelContainer = null
 
 
 func _ready() -> void:
 	_ia = ModeloIA.new()
 	_conectar_botones()
 	_crear_overlay_resultado()
+	var mus := get_node_or_null("Musica")
+	if mus and mus is AudioStreamPlayer2D and not mus.playing:
+		mus.play()
 	_iniciar_batalla()
 
 
@@ -278,7 +282,13 @@ func _on_btn_invocar() -> void:
 	var coste := Progreso.coste_invocar()
 	if _mana < coste:
 		return
-	_iniciar_invocacion("base")
+	var disponibles := _tipos_disponibles()
+	if disponibles.is_empty():
+		disponibles = ["base"]
+	if disponibles.size() == 1:
+		_iniciar_invocacion(disponibles[0])
+	else:
+		_mostrar_selector_invocacion(disponibles)
 
 
 func _iniciar_invocacion(tipo: String) -> void:
@@ -292,6 +302,52 @@ func _iniciar_invocacion(tipo: String) -> void:
 	_tipo_esq_actual = tipo
 	_mana -= coste
 	_invocar_con_anim()
+
+
+func _tipos_disponibles() -> Array[String]:
+	var out: Array[String] = []
+	for t in ["base", "defensa", "ataque"]:
+		if Progreso.esqueletos_desbloqueados.has(t):
+			out.append(t)
+	if out.is_empty():
+		out.append("base")
+	return out
+
+
+func _mostrar_selector_invocacion(opciones: Array[String]) -> void:
+	if _panel_invocacion != null:
+		_panel_invocacion.queue_free()
+	_panel_invocacion = PanelContainer.new()
+	var vb := VBoxContainer.new()
+	var lbl := Label.new()
+	lbl.text = "Elige esqueleto a invocar"
+	vb.add_child(lbl)
+	for t in opciones:
+		var b := Button.new()
+		var nombre := "Base"
+		if t == "defensa":
+			nombre = "Defensa"
+		elif t == "ataque":
+			nombre = "Ataque"
+		b.text = "%s (coste %d)" % [nombre, Progreso.coste_invocar()]
+		b.pressed.connect(func():
+			if _panel_invocacion != null:
+				_panel_invocacion.queue_free()
+				_panel_invocacion = null
+			_iniciar_invocacion(t)
+		)
+		vb.add_child(b)
+	var btn_cancel := Button.new()
+	btn_cancel.text = "Cancelar"
+	btn_cancel.pressed.connect(func():
+		if _panel_invocacion != null:
+			_panel_invocacion.queue_free()
+			_panel_invocacion = null
+	)
+	vb.add_child(btn_cancel)
+	_panel_invocacion.add_child(vb)
+	_panel_invocacion.set_anchors_preset(Control.PRESET_CENTER)
+	add_child(_panel_invocacion)
 
 
 func _invocar_con_anim() -> void:

@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://ejld42d5y1u0"]
+
+[ext_resource type="Texture2D" uid="uid://ci3wjakoq6ntm" path="res://Fondos/fondo_cofre.png" id="1_gqnip"]
+[ext_resource type="Script" uid="uid://ckbmbmmnvw3n2" path="res://Escenas/Aleatorio.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cpr210rcmq7ac" path="res://Otros/cofre_invocacion-Sheet.png" id="2_qvwiv"]
+[ext_resource type="AudioStream" uid="uid://860lcsvdyf6p" path="res://Musica/musica_Alea.mp3" id="4_23h02"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23h02"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(0, 0, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7k07"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(162, 0, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ccrio"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(324, 0, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6w0j"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(486, 0, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7t06"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(0, 192, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nutpc"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(162, 192, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dadjx"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(324, 192, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lxcl"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(486, 192, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uarga"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(0, 384, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyxmu"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(162, 384, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r75wr"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(324, 384, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnwsf"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(486, 384, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1htnr"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(0, 576, 162, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8li4o"]
+atlas = ExtResource("2_qvwiv")
+region = Rect2(162, 576, 162, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2m5ju"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23h02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7k07")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ccrio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6w0j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7t06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nutpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dadjx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lxcl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uarga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyxmu")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_r75wr")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_lnwsf")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_1htnr")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_8li4o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Control" type="Control" unique_id=1103847969]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=769437848]
+layout_mode = 0
+offset_right = 1428.7499
+offset_bottom = 831.24994
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_gqnip")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TextureRect" unique_id=23735615]
+position = Vector2(725, 463.75)
+scale = Vector2(2.5416672, 1.8222654)
+sprite_frames = SubResource("SpriteFrames_2m5ju")
+frame_progress = 0.88011456
+
+[node name="LblMensaje" type="Label" parent="." unique_id=764224279]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 80.0
+offset_right = 940.0
+offset_bottom = 160.0
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BtnContinuar" type="Button" parent="." unique_id=595189911]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 560.0
+offset_right = 700.0
+offset_bottom = 620.0
+text = "Continuar"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=884719683]
+stream = ExtResource("4_23h02")

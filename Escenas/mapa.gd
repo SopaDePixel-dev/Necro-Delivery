@@ -26,6 +26,7 @@ signal entrega_completada
 @onready var fx_barrera = get_node_or_null("Fx_barrera")
 @onready var lbl_vida_mapa: Label = get_node_or_null("Hud/lbl_vida_mapa")
 @onready var lbl_monedas_mapa: Label = get_node_or_null("Hud/lbl_monedas_mapa")
+@onready var btn_cerrar_opciones_pausa: Button = get_node_or_null("Menu_pausa/Marco_textura/MarginContainer/contenedor_principal/btn_cerrar_opciones")
 
 # ---------- AJUSTES DEL MAPA (cámbialos con confianza) ----------
 const PISOS := 10                 # niveles del mapa, contando el inicio y la entrega
@@ -93,12 +94,11 @@ const RUTA_BARRERA := "res://Nodos/Barrera.png"   # si se deja vacío, se dibuja
 # simplemente sigue funcionando sin cambiar de escena.
 const ESCENAS := {
 	"Nodo_batalla": "res://Escenas/batalla.tscn",
-	"Nodo_Tienda": "res://Escenas/tienda.tscn",
-	"Nodo_vida": "res://Escenas/curacion.tscn",
-	"Nodo_Final": "",   # pantalla de "entrega completada", si quieres una
+	"Nodo_Tienda": "res://Escenas/Tienda.tscn",
+	"Nodo_vida": "res://Escenas/cura.tscn",
+	"Nodo_Aleatorio": "res://Escenas/Aleatorio.tscn",
+	"Nodo_Final": "",
 }
-# El nodo Aleatorio escoge uno de estos al llegar
-const TIPOS_ALEATORIO := ["Nodo_batalla", "Nodo_Tienda", "Nodo_vida"]
 
 # Nombre con el que se guarda el avance mientras estás en otra escena
 const CLAVE_PARTIDA := "necro_partida"
@@ -143,6 +143,8 @@ func _ready() -> void:
 	btn_reanudar.pressed.connect(_cerrar_pausa)
 	btn_guardar.pressed.connect(_guardar_partida)
 	btn_salir_pausa.pressed.connect(_salir_del_juego)
+	if btn_cerrar_opciones_pausa and not btn_cerrar_opciones_pausa.pressed.is_connected(_on_btn_cerrar_opciones_pressed):
+		btn_cerrar_opciones_pausa.pressed.connect(_on_btn_cerrar_opciones_pressed)
 	if sl_general:
 		sl_general.value_changed.connect(func(v): _cambiar_volumen("Master", v))
 	if sl_fx:
@@ -170,6 +172,8 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_IN or what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		_actualizar_hud_mapa()
+		if musica_mapa and is_instance_valid(musica_mapa) and not musica_mapa.playing:
+			musica_mapa.play()
 
 
 func generar_mapa() -> void:
@@ -650,25 +654,13 @@ func _al_llegar(origen: int, indice: int) -> void:
 
 
 func _procesar_nodo_aleatorio(tipo: String) -> void:
-	_aleatorio_fue_cofre = false
 	if tipo != "Nodo_Aleatorio":
 		return
-	if randi() % 100 < 50:
-		var obtenido := Progreso.abrir_cofre_esqueleto()
-		_aleatorio_fue_cofre = true
-		print("¡Cofre! Esqueleto obtenido: ", obtenido)
-	else:
-		print("El Nodo_Aleatorio resultó ser un evento normal.")
+	Progreso.abrir_cofre_esqueleto()
 
 
 func _escena_para(tipo: String) -> String:
-	if tipo == "Nodo_Aleatorio" and _aleatorio_fue_cofre:
-		return ""
-	var clave: String = tipo
-	if tipo == "Nodo_Aleatorio":
-		clave = TIPOS_ALEATORIO.pick_random()
-	print("Evento: ", clave)
-	return ESCENAS.get(clave, "")
+	return ESCENAS.get(tipo, "")
 
 
 # ------------------------------------------------------------
@@ -849,6 +841,10 @@ func _cerrar_pausa() -> void:
 	get_tree().paused = false
 
 
+func _on_btn_cerrar_opciones_pressed() -> void:
+	_cerrar_pausa()
+
+
 # Botón Guardar del menú de pausa: guarda progreso + avance del mapa.
 func _guardar_partida() -> void:
 	var ok := Progreso.guardar(_estado)
@@ -872,20 +868,7 @@ func _cambiar_volumen(bus_nombre: String, valor: float) -> void:
 
 
 func _reproducir_video_final() -> void:
-	var vp := VideoStreamPlayer.new()
-	vp.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var ruta := "res://Otros/Final.mp4"
-	if ResourceLoader.exists(ruta):
-		var stream = load(ruta)
-		if stream != null:
-			vp.stream = stream
-			add_child(vp)
-			vp.finished.connect(func():
-				get_tree().change_scene_to_file("res://Escenas/menu_principal.tscn"))
-			vp.play()
-			return
-	get_tree().change_scene_to_file("res://Escenas/menu_principal.tscn")
+	get_tree().change_scene_to_file("res://Escenas/FinalVideo.tscn")
 
 
 func _actualizar_hud_mapa() -> void:

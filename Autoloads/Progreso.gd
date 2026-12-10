@@ -12,9 +12,10 @@ const CLAVE_MAPA := "necro_partida"   # la misma que usa Escenas/mapa.gd
 
 # Estado persistente de la partida
 var dinero := 0
-var tipo_esqueleto := ""          # "base" | "defensa" | "ataque" (moneda al aire)
-var tipo_desbloqueado := false    # se activa al encontrar un cofre (Nodo_Aleatorio)
-var nivel := 1                    # evolucion del esqueleto
+var tipo_esqueleto := ""          # tipo actual seleccionado
+var tipo_desbloqueado := false
+var esqueletos_desbloqueados: Array[String] = ["base"]
+var nivel := 1
 var batallas_ganadas := 0
 var necro_hp := CombateDatos.NECRO_HP
 var mejoras := {"danio": 0, "vida": 0, "mana": 0, "regen": 0, "defensa": 0}
@@ -27,23 +28,25 @@ func _ready() -> void:
 # ---------- PARTIDA ----------
 func nueva_partida() -> void:
 	dinero = 0
-	tipo_esqueleto = CombateDatos.tipoAleatorio()
-	tipo_desbloqueado = false
+	tipo_esqueleto = "base"
+	tipo_desbloqueado = true
+	esqueletos_desbloqueados = ["base"]
 	nivel = 1
 	batallas_ganadas = 0
 	necro_hp = CombateDatos.NECRO_HP
-	mejoras = {"danio": 0, "vida": 0, "mana": 0, "regen": 0}
+	mejoras = {"danio": 0, "vida": 0, "mana": 0, "regen": 0, "defensa": 0}
 	print("[Progreso] Nueva partida. Esqueleto: ", tipo_esqueleto)
 
 
-# Si llegamos a una batalla sin haber encontrado un cofre, se entrega el
-# esqueleto de la partida para que el combate sea jugable (rogue-like amable).
 func asegurar_tipo() -> void:
-	if tipo_esqueleto == "":
-		tipo_esqueleto = CombateDatos.tipoAleatorio()
+	if tipo_esqueleto == "" or not CombateDatos.TIPOS.has(tipo_esqueleto):
+		tipo_esqueleto = "base"
+	if not esqueletos_desbloqueados.has(tipo_esqueleto):
+		tipo_esqueleto = "base"
 	if not tipo_desbloqueado:
 		tipo_desbloqueado = true
-		print("[Progreso] Esqueleto obtenido: ", CombateDatos.TIPOS[tipo_esqueleto]["nombre"])
+	if not esqueletos_desbloqueados.has("base"):
+		esqueletos_desbloqueados.append("base")
 
 
 # ---------- ESTADOS DERIVADOS ----------
@@ -115,13 +118,19 @@ func comprar(objeto: Dictionary) -> bool:
 	return true
 
 
-# Al encontrar un cofre se vuelve a tirar la moneda: puede cambiar el tipo.
 func abrir_cofre_esqueleto() -> String:
-	var anterior = tipo_esqueleto
-	tipo_esqueleto = CombateDatos.tipoAleatorio()
+	var candidatos: Array[String] = []
+	for k in ["defensa", "ataque"]:
+		if not esqueletos_desbloqueados.has(k):
+			candidatos.append(k)
+	if candidatos.is_empty():
+		return "ya_todo"
+	var nuevo: String = candidatos[randi() % candidatos.size()]
+	esqueletos_desbloqueados.append(nuevo)
+	tipo_esqueleto = nuevo
 	tipo_desbloqueado = true
-	print("[Progreso] Cofre: %s -> %s" % [anterior, tipo_esqueleto])
-	return tipo_esqueleto
+	print("[Progreso] Esqueleto desbloqueado: %s" % CombateDatos.TIPOS[nuevo]["nombre"])
+	return nuevo
 
 
 # ============================================================
@@ -196,15 +205,26 @@ func cargar() -> Dictionary:
 		if not CombateDatos.TIPOS.has(tipo_esqueleto):
 			tipo_esqueleto = "base"
 		tipo_desbloqueado = bool(p.get("tipo_desbloqueado", tipo_desbloqueado))
+		var ed = p.get("esqueletos_desbloqueados", null)
+		if typeof(ed) == TYPE_ARRAY:
+			esqueletos_desbloqueados.clear()
+			for v in ed:
+				var s := String(v)
+				if CombateDatos.TIPOS.has(s) and not esqueletos_desbloqueados.has(s):
+					esqueletos_desbloqueados.append(s)
+		if not esqueletos_desbloqueados.has("base"):
+			esqueletos_desbloqueados.insert(0, "base")
+		if not esqueletos_desbloqueados.has(tipo_esqueleto):
+			tipo_esqueleto = "base"
 		nivel = maxi(1, int(p.get("nivel", nivel)))
 		batallas_ganadas = maxi(0, int(p.get("batallas_ganadas", batallas_ganadas)))
 		necro_hp = clampi(int(p.get("necro_hp", necro_hp)), 1, CombateDatos.NECRO_HP)
 		var m = p.get("mejoras", {})
 		if typeof(m) == TYPE_DICTIONARY:
-			for clave in mejoras.keys():
+			for clave in ["danio", "vida", "mana", "regen", "defensa"]:
+				if not mejoras.has(clave):
+					mejoras[clave] = 0
 				mejoras[clave] = maxi(0, int(m.get(clave, mejoras.get(clave, 0))))
-			if m.has("defensa"):
-				mejoras["defensa"] = maxi(0, int(m.get("defensa", 0)))
 
 	var mapa = datos.get("mapa", {})
 	if typeof(mapa) == TYPE_DICTIONARY and not mapa.is_empty():

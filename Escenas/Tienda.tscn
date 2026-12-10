@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://bgqa4x524e8tq"]
+[gd_scene format=3 uid="uid://bgqa4x524e8tq"]
 
-[ext_resource type="Script" uid="uid://q5lffj525q4s" path="res://Escenas/Tienda.gd" id="1_tienda"]
+[ext_resource type="Script" uid="uid://c34iwscsqr5gn" path="res://Escenas/Tienda.gd" id="1_tienda"]
+[ext_resource type="Texture2D" uid="uid://7ukyaud2pd3u" path="res://Fondos/Tienda.jpeg" id="2_2x7fr"]
+[ext_resource type="AudioStream" uid="uid://c5eue4pkmtrc3" path="res://Musica/musica_tienda.mp3" id="3_foamg"]
 
-[node name="Tienda" type="Control"]
+[node name="Tienda" type="Control" unique_id=746531474]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tienda")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=646906497]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,51 +21,54 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="Panel"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = -200.0
-offset_right = 220.0
-offset_bottom = 200.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=2069085138]
+layout_mode = 0
+offset_right = 2877.4998
+offset_bottom = 1619.9999
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_2x7fr")
 
-[node name="Titulo" type="Label" parent="Panel/VBox"]
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=795963766]
+layout_mode = 0
+offset_left = 402.0
+offset_top = 67.0
+offset_right = 780.0
+offset_bottom = 695.0
+theme_override_constants/separation = 53
+
+[node name="Titulo" type="Label" parent="Panel/VBox" unique_id=215783882]
 layout_mode = 2
 text = "TIENDA"
 horizontal_alignment = 1
 
-[node name="Dinero" type="Label" parent="Panel/VBox"]
+[node name="Dinero" type="Label" parent="Panel/VBox" unique_id=1007028726]
 layout_mode = 2
 text = "Monedas: 0"
 horizontal_alignment = 1
 
-[node name="BtnVida" type="Button" parent="Panel/VBox"]
+[node name="BtnVida" type="Button" parent="Panel/VBox" unique_id=1819468611]
 layout_mode = 2
 text = "Poción de vida (+30) - 30 monedas"
 
-[node name="BtnAtaque" type="Button" parent="Panel/VBox"]
+[node name="BtnAtaque" type="Button" parent="Panel/VBox" unique_id=212936172]
 layout_mode = 2
 text = "Poción de ataque (+2 daño esq) - 50 monedas"
 
-[node name="BtnDefensa" type="Button" parent="Panel/VBox"]
+[node name="BtnDefensa" type="Button" parent="Panel/VBox" unique_id=812928913]
 layout_mode = 2
 text = "Poción de defensa (+1 def esq) - 50 monedas"
 
-[node name="Mensaje" type="Label" parent="Panel/VBox"]
+[node name="Mensaje" type="Label" parent="Panel/VBox" unique_id=2144892955]
 layout_mode = 2
-text = ""
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="BtnVolver" type="Button" parent="Panel/VBox"]
+[node name="BtnVolver" type="Button" parent="Panel/VBox" unique_id=1761127792]
 layout_mode = 2
 text = "Volver al mapa"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1082803819]
+stream = ExtResource("3_foamg")
 
 [connection signal="pressed" from="Panel/VBox/BtnVida" to="." method="_on_btn_vida_pressed"]
 [connection signal="pressed" from="Panel/VBox/BtnAtaque" to="." method="_on_btn_ataque_pressed"]
