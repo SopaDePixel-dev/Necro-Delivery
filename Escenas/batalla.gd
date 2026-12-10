@@ -483,11 +483,19 @@ func _tick_efectos_simples() -> void:
 
 
 func _calcular_danio_esqueleto(mult: float, ignora: bool) -> int:
-	var atk := Progreso.ataque_esqueleto()
+	# Daño fijo por tipo de esqueleto
+	var base := 8
+	if _tipo_esq_actual == "ataque":
+		base = 12
+	elif _tipo_esq_actual == "defensa":
+		base = 6
 	var def_e := int(_enemigo["datos"]["defensa"]) + int(_enemigo["def_bono"])
-	if ignora:
-		return maxi(2, int(round(float(atk) * mult * 1.6)))
-	return maxi(2, int(round(float(atk) * mult * 1.6 - float(def_e) * 0.5)))
+	var dmg := int(round(float(base) * mult))
+	if not ignora:
+		dmg = maxi(1, dmg - int(round(float(def_e) * 0.4)))
+	else:
+		dmg = maxi(1, dmg)
+	return maxi(1, dmg)
 
 
 func _danar_enemigo(d: int) -> void:
@@ -526,8 +534,12 @@ func _golpe_enemigo_simple(mult: float) -> int:
 		mult *= 2.0
 	var d := 0
 	if _esqueleto_vivo:
-		var def_s := Progreso.defensa_esqueleto()
-		d = maxi(2, int(round(float(atk) * mult * 1.5 - float(def_s) * 0.6)))
+		var def_s := 2
+		if _tipo_esq_actual == "defensa":
+			def_s = 5
+		elif _tipo_esq_actual == "ataque":
+			def_s = 1
+		d = maxi(1, int(round(float(atk) * mult * 0.9 - float(def_s))))
 		_esq_hp = maxi(0, _esq_hp - d)
 		if _esq_hp <= 0:
 			_esqueleto_vivo = false
@@ -535,7 +547,7 @@ func _golpe_enemigo_simple(mult: float) -> int:
 			if _nodo_esq_def: _nodo_esq_def.visible = false
 			if _nodo_esq_atk: _nodo_esq_atk.visible = false
 	else:
-		d = maxi(2, int(round(float(atk) * mult * 1.5)))
+		d = maxi(1, int(round(float(atk) * mult * 0.9)))
 		_necro_hp -= d
 		_dano_recibido += float(d)
 	return d
